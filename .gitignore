@@ -1,0 +1,20 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+*.local
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python virtualenvs & caches
+backend/.venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+*.log

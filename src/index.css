@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: #F8F7FC;
+    color: #252238;
+    scroll-behavior: smooth;
+  }
+
+  /* Accessibility: Large text mode toggleable from Settings */
+  html.large-text {
+    font-size: 18px;
+  }
+
+  /* Accessibility: Respect prefers-reduced-motion and manual toggle */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  html.reduced-motion *,
+  html.reduced-motion *::before,
+  html.reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Visible keyboard focus for older adults and screen-reader/keyboard users */
+  *:focus-visible {
+    outline: 3px solid #55418D;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom utility for minimum 44px touch targets */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
